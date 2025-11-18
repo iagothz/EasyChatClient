@@ -1,0 +1,155 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #e5ddd5;
+}
+
+.chat-header {
+    background-color: #0078d4;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    -webkit-app-region: drag;
+    z-index: 10;
+}
+
+.chat-header .avatar {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-size: 20px;
+}
+
+.chat-header .info h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.chat-header .status {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.message.sent {
+    align-self: flex-end;
+    background-color: #dcf8c6;
+    color: #333;
+    border-bottom-right-radius: 0;
+}
+
+.message.received, .message.system {
+    align-self: flex-start;
+    background-color: white;
+    color: #333;
+    border-bottom-left-radius: 0;
+}
+
+.message.system {
+    background-color: #fff;
+    font-style: italic;
+    color: #666;
+    border: 1px solid #eee;
+}
+
+.message .time {
+    display: block;
+    font-size: 10px;
+    color: #999;
+    text-align: right;
+    margin-top: 4px;
+}
+
+/* Área de Input */
+.chat-input {
+    background-color: #f0f0f0;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid #ddd;
+}
+
+.chat-input input[type="text"] {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    outline: none;
+    font-size: 14px;
+}
+
+/* Botao de Anexo e Envio (Estilizado) */
+.chat-input button {
+    background-color: #0078d4;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-left: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    flex-shrink: 0; /* Impede que diminua */
+}
+
+/* Botao de Anexo tem uma cor diferente */
+.chat-input #attachBtn {
+    background-color: #888; /* Cinza ou algo neutro */
+    margin-left: 0; /* Sem margem à esquerda */
+    margin-right: 8px; /* Adiciona margem a direita para input */
+}
+
+.chat-input button:hover {
+    background-color: #005a9e;
+}
+.chat-input #attachBtn:hover {
+    background-color: #666;
+}
+
+/* Barra de rolagem bonita */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
