@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,36 +8,138 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-    <div class="chat-header">
-        <div class="avatar">
-            <i class="fa-solid fa-headset"></i>
+    <div class="custom-title-bar" id="customTitleBar">
+        <div class="app-info">
+            <span class="app-name">EasySoft Chat</span>
         </div>
-        <div class="info">
-            <h3>Suporte EasySoft</h3>
-            <span class="status">Online</span>
-        </div>
-    </div>
-
-    <div class="chat-messages" id="messageContainer">
-        <div class="message system">
-            <p>Bem-vindo ao suporte. Como podemos ajudar?</p>
-            <span class="time">Agora</span>
+        <div class="window-controls">
+            <button id="minBtn" class="control-btn minimize" title="Minimizar"><i
+                    class="fa-solid fa-window-minimize"></i></button>
+            <button id="maxBtn" class="control-btn maximize" title="Maximizar/Restaurar"><i
+                    class="fa-solid fa-window-maximize"></i></button>
+            <button id="closeBtn" class="control-btn close-btn" title="Fechar"><i
+                    class="fa-solid fa-xmark"></i></button>
         </div>
     </div>
 
-    <div class="chat-input">
-        <input type="file" id="fileInput" style="display:none;">
-        <button id="attachBtn" title="Anexar Arquivo">
-            <i class="fa-solid fa-paperclip"></i>
-        </button>
-        <input type="text" id="messageInput" placeholder="Digite sua mensagem..." autocomplete="off">
-        <button id="sendBtn">
-            <i class="fa-solid fa-paper-plane"></i>
-        </button>
+    <div class="content-wrapper">
+
+        <div id="contextOverlay" class="context-overlay">
+            <h2>Abrir Novo Chamado</h2>
+
+            <input type="text" id="clientName" placeholder="Seu Nome / Usuário">
+
+            <select id="issueSubject">
+                <option value="" disabled selected>Selecione o Assunto Principal...</option>
+                <option value="Sistema não abre">Sistema não abre</option>
+                <option value="Problemas com Impressora">Problemas com Impressora</option>
+                <option value="Fechamento de Caixa">Fechamento de Caixa</option>
+                <option value="Erro na Emissão de Nota (NF-e/NFC-e)">Erro na Emissão de Nota</option>
+                <option value="Dúvidas Financeiras">Dúvidas Financeiras</option>
+                <option value="Lentidão no Sistema">Lentidão no Sistema</option>
+                <option value="Outros">Outros</option>
+            </select>
+            <p id="loginError" style="color: #dc3545; font-size: 14px; margin-bottom: 10px; display: none;"></p>
+
+            <button id="startChatBtn">Iniciar Conversa</button>
+        </div>
+
+        <div id="mainChatContainer" style="display:none;">
+
+            <div class="chat-header">
+                <div class="avatar">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div class="info">
+                    <h3 id="chatTitle">Suporte EasySoft</h3>
+                    <span class="status">Online</span>
+                </div>
+
+                <div class="remote-access-container">
+                    <button id="btnRemoteMenu" class="icon-btn" title="Ferramentas de Acesso Remoto">
+                        <i class="fa-solid fa-desktop"></i>
+                    </button>
+
+                    <div id="remoteDropdown" class="dropdown-menu">
+                        <div class="dropdown-item" id="btnAnyDesk">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/AnyDesk_logo.svg"
+                                alt="AnyDesk" class="menu-icon">
+                            <span>AnyDesk</span>
+                        </div>
+                        <div class="dropdown-item" id="btnTeamViewer">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/TeamViewer_Logo_Icon_Only.svg"
+                                alt="TeamViewer" class="menu-icon">
+                            <span>TeamViewer</span>
+                        </div>
+                        <div class="dropdown-item" id="btnEasyRemote">
+                            <i class="fa-solid fa-cloud-arrow-down menu-icon" style="color: #0078d4;"></i>
+                            <span>EasySoft Remoto</span>
+                        </div>
+                        <div class="dropdown-item" id="btnRustDesk">
+                            <i class="fa-solid fa-terminal menu-icon" style="color: #d32f2f;"></i>
+                            <span>RustDesk</span>
+                        </div>
+                    </div>
+                </div>
+                <button id="btnEndChat" class="end-chat-btn" title="Encerrar Chamado">
+                    <i class="fa-solid fa-flag"></i>
+                </button>
+            </div>
+
+            <div class="chat-messages" id="messageContainer"></div>
+
+            <div class="chat-input">
+                <input type="file" id="fileInput" style="display:none;">
+                <button id="attachBtn" title="Anexar Arquivo">
+                    <i class="fa-solid fa-paperclip"></i>
+                </button>
+                <input type="text" id="messageInput" placeholder="Digite sua mensagem...">
+                <button id="sendBtn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="feedbackModal" class="modal-overlay" style="display:none;">
+        <div class="modal-content">
+            <h3>Avalie o Atendimento</h3>
+            <p>Por favor, nos dê uma nota para encerrar o chamado.</p>
+
+            <div class="rating-container">
+                <p>Nota (1 a 5 estrelas):</p>
+                <div class="stars" id="starRating">
+                    <input type="radio" id="star5" name="rating" value="5" /><label for="star5" title="Excelente"><i
+                            class="fa-solid fa-star"></i></label>
+                    <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="Bom"><i
+                            class="fa-solid fa-star"></i></label>
+                    <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="Regular"><i
+                            class="fa-solid fa-star"></i></label>
+                    <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="Ruim"><i
+                            class="fa-solid fa-star"></i></label>
+                    <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="Péssimo"><i
+                            class="fa-solid fa-star"></i></label>
+                </div>
+            </div>
+
+            <textarea id="comments" placeholder="Comentários opcionais sobre o atendimento..."></textarea>
+
+            <p id="feedbackError"
+                style="color: #dc3545; font-size: 13px; margin-bottom: 10px; display: none; text-align: center; font-weight: bold;">
+            </p>
+
+            <div class="resolution-buttons">
+                <button id="btnSolved" class="btn btn-success">Problema Resolvido</button>
+                <button id="btnNotSolved" class="btn btn-danger">Problema Não Resolvido</button>
+            </div>
+        </div>
     </div>
 
     <script src="renderer.js"></script>
 </body>
+
 </html>
